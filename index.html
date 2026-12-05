@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add points to a plane, step a vertical sweep across them, and compare its closest pair with an exhaustive check.">
+  <title>Line Sweep Closest Pair Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab sweep">
+  <div class="intro"><div><h1>Line Sweep Closest Pair Lab</h1><p>Add points to a plane, step a vertical sweep across them, and compare its closest pair with an exhaustive check.</p></div><a href="https://github.com/netcodermike/line-sweep-closest-pair-lab">Project source ↗</a></div>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Point cloud and sweep window</h2>
+      <svg id="plot" class="plot" viewBox="0 0 600 360" role="img" aria-label="Points on a measured grid with a sweep line and current closest pair"></svg>
+      <dl id="stats" class="stats"></dl>
+      <div id="results"></div>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <section class="panel settings" aria-label="Experiment controls">
+      <h2>Controls</h2>
+
+        <label>Example<select id="example"><option value="cluster">Cluster and outliers</option>
+          <option value="ties">Several equal pairs</option><option value="empty">Empty plane</option></select></label>
+        <label>Sweep step <output id="step-out"></output><input id="step" type="range" min="0" max="14" value="9"></label>
+        <div class="tool-row"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button>
+          <button id="finish" type="button">Run to end</button></div>
+        <form id="add"><div class="fields">
+          <label>X<input id="point-x" type="number" min="0" max="20" step="0.1" value="10" required></label>
+          <label>Y<input id="point-y" type="number" min="0" max="12" step="0.1" value="6" required></label>
+        </div><button type="submit">Add point</button></form>
+        <button id="undo" type="button">Remove last point</button>
+      <details><summary>How it works</summary><p>The sweep processes points from left to right. Once a pair is known, points farther away horizontally or vertically cannot improve the best distance. The exhaustive check measures every pair, providing a final comparison even when several pairs tie.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
