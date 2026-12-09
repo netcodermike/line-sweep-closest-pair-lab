@@ -26,4 +26,14 @@ test('matches the exhaustive result on deterministic point clouds', () => {
 
 test('rejects invalid points', () => {
   assert.throws(() => sweepPoints([[21, 3]]), RangeError);
+  assert.throws(() => sweepPoints([null]), RangeError);
+  assert.throws(() => sweepPoints(Array(1)), RangeError);
+});
+
+test('tracks all exact ties and drops pairs when the best distance improves', () => {
+  const square = [[0, 0], [0, 2], [2, 0], [2, 2]];
+  assert.equal(sweepPoints(square).snapshots.at(-1).pairs.length, 4);
+  const final = sweepPoints([...square, [3, 2]]).snapshots.at(-1);
+  assert.equal(final.best, 1);
+  assert.equal(final.pairs.length, 1);
 });

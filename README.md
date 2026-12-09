@@ -1,5 +1,7 @@
 # Line Sweep Closest Pair Lab
 
+Switch on **Show every equally close pair** to highlight all exact ties at the chosen sweep step. The count updates even with the overlay off.
+
 Add points to a plane, step a vertical sweep across them, and compare its closest pair with an exhaustive check.
 
 [Open the browser app](https://surfingcoder.com/apps/line-sweep-closest-pair-lab/)
